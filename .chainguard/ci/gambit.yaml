@@ -1,0 +1,17 @@
+# Gambit: makes a pull request prove its tests.
+# For now this only prints the versions of the tools Gambit needs.
+version: 1
+environment:
+  packages: [git, python-3.13, py3.13-pytest]
+
+checks:
+  hello:
+    description: Prints the versions of the tools Gambit needs.
+    timeout: 5m
+    # The two "::" lines put the output between them on the pull request.
+    script: |
+      echo "::sandbox-summary::"
+      python3 --version
+      git --version
+      python3 -m pytest --version
+      echo "::end-sandbox-summary::"
